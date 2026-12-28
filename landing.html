@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SafeStep</title>
+  <style>
+    body { margin: 0; font-family: Verdana, sans-serif; background: #f4f6f8; color: #17212b; line-height: 1.6; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; padding: 16px 8%; background: #17212b; color: white; }
+    header a { color: white; margin-left: 20px; text-decoration: none; }
+    .top { padding: 70px 8%; background: #ffc62b; border-bottom: 14px dashed #17212b; }
+    h1 { font-size: 40px; line-height: 1.2; max-width: 600px; margin: 0 0 16px; }
+    .button { display: inline-block; background: #17212b; color: white; padding: 12px 24px; border-radius: 6px; text-decoration: none; }
+    section { padding: 40px 8%; }
+    .columns { display: flex; flex-wrap: wrap; gap: 20px; }
+    .box { flex: 1; min-width: 220px; background: white; padding: 20px; border-top: 6px solid #ffc62b; }
+    footer { background: #17212b; color: white; text-align: center; padding: 16px; }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>SafeStep</strong>
+    <nav><a href="#how">How it works</a><a href="#where">Where it helps</a></nav>
+  </header>
+
+  <div class="top">
+    <h1>Know what is coming around the blind curve</h1>
+    <p>SafeStep is a proposed warning system for pedestrians and drivers.</p>
+    <a class="button" href="#how">See how it works</a>
+  </div>
+
+  <section id="how">
+    <h2>How it works</h2>
+    <div class="columns">
+      <div class="box"><h3>Detect</h3><p>Sensors watch for vehicles or people near the blind zone.</p></div>
+      <div class="box"><h3>Decide</h3><p>A microcontroller reads the sensor signals.</p></div>
+      <div class="box"><h3>Warn</h3><p>Lights or a sound alert road users.</p></div>
+    </div>
+  </section>
+
+  <section id="where">
+    <h2>Where it helps</h2>
+    <p>Residential areas, narrow roads and sharp curves.</p>
+  </section>
+
+  <footer>&copy; 2026 SafeStep project team</footer>
+</body>
+</html>
