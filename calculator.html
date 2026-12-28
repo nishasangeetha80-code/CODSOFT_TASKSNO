@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculator</title>
+  <style>
+    body { margin: 0; min-height: 100vh; display: flex; justify-content: center; align-items: center; background: #dfe7e4; font-family: Verdana, sans-serif; }
+    .calculator { width: 300px; background: #24343b; padding: 18px; border-radius: 16px; }
+    #display { background: #cfe3c8; color: #142018; font-size: 34px; text-align: right; padding: 16px; margin-bottom: 14px; border-radius: 6px; overflow-x: auto; }
+    .keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    button { font-size: 22px; padding: 16px 0; border: 0; border-radius: 8px; background: white; cursor: pointer; }
+    .op { background: #f2a33c; }
+    .wide { grid-column: span 2; }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <div id="display">0</div>
+    <div class="keys">
+      <button class="wide">C</button><button>⌫</button><button class="op">÷</button>
+      <button>7</button><button>8</button><button>9</button><button class="op">×</button>
+      <button>4</button><button>5</button><button>6</button><button class="op">−</button>
+      <button>1</button><button>2</button><button>3</button><button class="op">+</button>
+      <button class="wide">0</button><button>.</button><button class="op">=</button>
+    </div>
+  </div>
+  <script>
+    const display = document.getElementById("display");
+    let current = "0", previous = null, operator = null, fresh = false;
+
+    function calculate(a, b, op) {
+      if (op === "+") return a + b;
+      else if (op === "−") return a - b;
+      else if (op === "×") return a * b;
+      else if (b === 0) return "Error";
+      else return a / b;
+    }
+
+    function press(key) {
+      if (key === "C" || current === "Error") {
+        current = "0"; previous = null; operator = null; fresh = false;
+        if (key === "C") return;
+      }
+      if (key >= "0" && key <= "9") {
+        current = (fresh || current === "0") ? key : current + key;
+        fresh = false;
+      } else if (key === ".") {
+        if (fresh) { current = "0."; fresh = false; }
+        else if (!current.includes(".")) current += ".";
+      } else if (key === "⌫") {
+        if (!fresh) current = current.slice(0, -1) || "0";
+      } else {
+        if (operator && !fresh) {
+          const result = calculate(Number(previous), Number(current), operator);
+          current = result === "Error" ? result : String(Number(result.toFixed(10)));
+        }
+        previous = current;
+        operator = (key === "=" || current === "Error") ? null : key;
+        fresh = true;
+      }
+    }
+
+    for (const button of document.querySelectorAll("button")) {
+      button.addEventListener("click", function () {
+        press(button.textContent);
+        display.textContent = current;
+      });
+    }
+  </script>
+</body>
+</html>
